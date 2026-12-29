@@ -95,10 +95,12 @@ jobs:
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@6a0a831ff30acef54f2c6aa1cbbc1096b066edaf # v1.7.0
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          publish: pnpm publish:ci
+          publish-script: pnpm publish:ci
+          # The action pushes the release commit through the GitHub API with
+          # this token, so the checkout needs no credentials.
+          github-token: ${{ steps.release-bot-token.outputs.token }}
         env:
-          GITHUB_TOKEN: ${{ steps.release-bot-token.outputs.token }}
           # This is used for the bundle analysis
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

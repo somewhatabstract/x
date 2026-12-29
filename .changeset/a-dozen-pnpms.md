@@ -1,0 +1,4 @@
+---
+---
+
+Update pnpm from 11 to 12.

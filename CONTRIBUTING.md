@@ -24,10 +24,9 @@ To work in the `x` repository, follow these steps:
    - `gh repo clone somewhatabstract/x`
    - -or-
    - `git clone git@github.com:somewhatabstract/x.git`
-2. Install `pnpm`
-   - `corepack enable pnpm`
-   - `corepack prepare pnpm --activate`
-3. Run `pnpm install` (or `pnpm i`) to install the dependencies
+2. Install [🔗mise](https://mise.jdx.dev/getting-started.html) and activate it in your shell. It manages the versions of Node and `pnpm` that we use.
+3. In the repository, run `mise trust` and then `mise install` to install Node and `pnpm`
+4. Run `pnpm install` (or `pnpm i`) to install the dependencies
 
 You can now work on `x`. We prefer [🔗Visual Studio Code](https://code.visualstudio.com/) as our development environment (it's cross-platform and awesome), but please use what you feel comfortable with (we'll even forgive you for using vim).
 

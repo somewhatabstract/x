@@ -1,2 +1,11 @@
+# Refuse to install on a Node version that package.json's engines rule out.
+engineStrict: true
+
+# esbuild works without its install script, so don't run it.
 allowBuilds:
   esbuild: false
+
+# Never publish without provenance. pnpm ignores `publishConfig.provenance` in
+# package.json, and otherwise publishes unsigned if npm can't tell it that the
+# package is public.
+provenance: true

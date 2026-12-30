@@ -18,7 +18,8 @@
     },
     "yaml": {
         "formatter": {
-            "enabled": false
+            "enabled": true,
+            "indentWidth": 2
         }
     },
     "assist": {

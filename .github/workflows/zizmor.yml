@@ -7,18 +7,18 @@ name: Workflow security
 on:
   pull_request:
     paths:
-    - '.github/workflows/**'
-    - '.github/dependabot.yml'
+      - ".github/workflows/**"
+      - ".github/dependabot.yml"
 
   push:
     branches:
-    - main
+      - main
     paths:
-    - '.github/workflows/**'
-    - '.github/dependabot.yml'
+      - ".github/workflows/**"
+      - ".github/dependabot.yml"
 
   schedule:
-    - cron: '41 7 * * 1'
+    - cron: "41 7 * * 1"
 
 permissions:
   contents: read
@@ -28,21 +28,21 @@ jobs:
     name: Audit workflows
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-    # Runs every zizmor audit and fails on any finding. Online audits use the
-    # job's read-only token to check, among other things, that each pinned
-    # commit matches the tag in its version comment and isn't an "impostor"
-    # commit that only exists in a fork. The action installs zizmor from
-    # wheels pinned by hash in its own repository, so pinning the action pins
-    # zizmor too; Dependabot's updates to the action bring newer zizmor
-    # releases.
-    - name: Run zizmor
-      uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-      with:
-        # Report findings as annotations on the pull request and fail the job,
-        # rather than uploading them to the repository's Security tab.
-        advanced-security: false
-        annotations: true
+      # Runs every zizmor audit and fails on any finding. Online audits use the
+      # job's read-only token to check, among other things, that each pinned
+      # commit matches the tag in its version comment and isn't an "impostor"
+      # commit that only exists in a fork. The action installs zizmor from
+      # wheels pinned by hash in its own repository, so pinning the action pins
+      # zizmor too; Dependabot's updates to the action bring newer zizmor
+      # releases.
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Report findings as annotations on the pull request and fail the job,
+          # rather than uploading them to the repository's Security tab.
+          advanced-security: false
+          annotations: true

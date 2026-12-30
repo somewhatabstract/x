@@ -6,7 +6,7 @@ export default defineConfig({
     platform: "node",
     sourcemap: false,
     dts: {
-        oxc: true,
+        generator: "oxc",
         tsconfig: "tsconfig-types.json",
     },
     minify: true,
